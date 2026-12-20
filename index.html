@@ -1,0 +1,322 @@
+```html
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जगताप ज्वेलर्स | सडोली खालसा, कोल्हापूर</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            200: '#F0DEA8',
+                            300: '#E5C56F',
+                            400: '#D4AF37',
+                            500: '#B89225',
+                            600: '#9A771B',
+                        },
+                        maroon: {
+                            800: '#5C1120',
+                            900: '#3D0914',
+                            950: '#21040A',
+                        },
+                        obsidian: '#0F0D0D',
+                    },
+                    fontFamily: {
+                        marathi: ['"Noto Sans Devanagari"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background-color: #0F0D0D;
+            color: #F9F1D8;
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #F9F1D8 0%, #D4AF37 50%, #9A771B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #E5C56F 0%, #D4AF37 50%, #B89225 100%);
+            transition: all 0.3s ease;
+        }
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.45);
+        }
+        .royal-card {
+            background: linear-gradient(145deg, rgba(61, 9, 20, 0.85), rgba(15, 13, 13, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-maroon-950">
+
+    <!-- Top Live Rates Ticker (Auto-updated from SHOP_CONFIG) -->
+    <div class="bg-maroon-950 text-gold-100 text-xs sm:text-sm py-2 overflow-hidden border-b border-gold-400/30">
+        <div id="live-ticker" class="animate-marquee font-medium tracking-wide">
+            <!-- JS ने आपोआप भरले जाईल -->
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-gold-400/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-maroon-900 border border-gold-400/60 flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-gem text-gold-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="cfg-shop-name text-xl sm:text-2xl font-extrabold gold-text leading-tight">जगताप ज्वेलर्स</h1>
+                        <p class="text-[11px] text-gold-200/80 font-medium">सडोली खालसा, कोल्हापूर</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-7 font-semibold text-gold-100/90 text-sm">
+                    <a href="#rates" class="hover:text-gold-400 transition-colors">आजचे दर</a>
+                    <a href="#catalog" class="hover:text-gold-400 transition-colors">दागिने</a>
+                    <a href="#calculator" class="hover:text-gold-400 transition-colors">कॅल्क्युलेटर</a>
+                    <a href="#about" class="hover:text-gold-400 transition-colors">आमच्याबद्दल</a>
+                    <a href="#contact" class="hover:text-gold-400 transition-colors">संपर्क</a>
+                    <a href="#" class="wa-general-link bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-full flex items-center gap-2 transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="मेनू उघडा" class="md:hidden p-2.5 rounded-xl bg-maroon-900 border border-gold-400/30 text-gold-300">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-maroon-950 border-t border-gold-400/20 px-4 py-4 space-y-2 shadow-2xl">
+            <a href="#rates" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">आजचे दर</a>
+            <a href="#catalog" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">दागिने</a>
+            <a href="#calculator" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">कॅल्क्युलेटर</a>
+            <a href="#about" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">आमच्याबद्दल</a>
+            <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">संपर्क</a>
+            <a href="#" class="wa-general-link block text-center bg-emerald-700 text-white py-3 rounded-xl font-bold mt-2">
+                <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp वर संपर्क साधा
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-b from-maroon-900 via-maroon-950 to-obsidian py-16 sm:py-24 overflow-hidden border-b border-gold-400/20">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center lg:text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 bg-obsidian/60 border border-gold-400/40 px-4 py-1.5 rounded-full text-gold-200 text-xs sm:text-sm font-medium mb-6">
+                        <i class="fa-solid fa-location-dot text-gold-400"></i>
+                        <span class="cfg-address">सडोली खालसा, ता. करवीर, जि. कोल्हापूर</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        परंपरा आणि शुद्धतेचा <span class="gold-text block mt-1">शाही सुवर्ण संगम</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-gold-100/85 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        १००% <strong>BIS 916 हॉलमार्क</strong> दागिने आणि पारदर्शक घडणावळ (<strong class="text-gold-300 cfg-making-text">फक्त ₹500 प्रति ग्रॅम</strong>). लग्नसराईसाठी आणि प्रत्येक खास प्रसंगासाठी कोल्हापूरच्या परंपरेतील अस्सल डिझाइन्स.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto gold-btn text-maroon-950 font-bold px-8 py-3.5 rounded-full text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-crown"></i> दागिने पहा
+                        </a>
+                        <a href="#" class="wa-general-link w-full sm:w-auto bg-emerald-700/90 hover:bg-emerald-600 border border-emerald-400/40 text-white font-semibold px-8 py-3.5 rounded-full text-center flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp चौकशी
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Decorative Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="royal-card rounded-3xl p-8 w-full max-w-sm text-center shadow-2xl">
+                        <div class="w-28 h-28 mx-auto mb-5 rounded-full bg-gold-400/10 border border-gold-400/40 flex items-center justify-center">
+                            <svg class="w-16 h-16 text-gold-400" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M18 22 C18 68, 82 68, 82 22"/>
+                                <circle cx="50" cy="66" r="8" fill="#D4AF37" fill-opacity="0.3"/>
+                                <circle cx="50" cy="66" r="3" fill="#D4AF37"/>
+                                <path d="M50 74 L46 84 L50 88 L54 84 Z" fill="#D4AF37"/>
+                            </svg>
+                        </div>
+                        <p class="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">कोल्हापूरची शान</p>
+                        <h3 class="text-2xl font-bold text-white mb-2">लग्नसराई स्पेशल कलेक्शन</h3>
+                        <p class="text-gold-100/75 text-sm mb-5">कोल्हापुरी साज, ठुशी, मंगळसूत्र, बांगड्या आणि चांदीच्या वस्तूंचे भव्य दालन.</p>
+                        <div class="inline-flex items-center gap-2 bg-emerald-900/70 border border-emerald-400/40 text-emerald-200 text-xs px-4 py-2 rounded-full">
+                            <i class="fa-solid fa-shield-halved text-gold-400"></i> BIS 916 HUID प्रमाणित
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Today's Rates Section (Auto-filled from SHOP_CONFIG) -->
+    <section id="rates" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-flex items-center gap-2 bg-maroon-900 border border-gold-400/40 text-gold-300 px-4 py-1 rounded-full text-xs font-bold mb-3">
+                <i class="fa-solid fa-bolt"></i> थेट दुकानाचे दर
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold gold-text">आजचे सोन्या-चांदीचे दर</h2>
+            <p class="text-gold-100/70 mt-2 text-sm">खालील दर `SHOP_CONFIG` मधून आपोआप अपडेट होतात.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 24K Gold -->
+            <div class="royal-card rounded-3xl p-7 shadow-xl hover:border-gold-400 transition-all">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-gold-400 text-maroon-950 text-xs font-bold px-3 py-1 rounded-full">999 शुद्ध</span>
+                    <i class="fa-solid fa-coins text-2xl text-gold-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">२४ कॅरेट सोने</h3>
+                <p class="text-xs text-gold-100/60 mb-5">वेढे व गुंतवणुकीसाठी</p>
+                <div class="space-y-3 border-t border-gold-400/20 pt-4">
+                    <div class="flex justify-between items-baseline">
+                        <span class="text-sm text-gold-100/75">प्रति १० ग्रॅम</span>
+                        <span id="rate-24k-10g" class="text-2xl font-extrabold text-gold-300">₹1,29,000</span>
+                    </div>
+                    <div class="flex justify-between items-baseline">
+                        <span class="text-sm text-gold-100/75">प्रति १ ग्रॅम</span>
+                        <span id="rate-24k-1g" class="text-lg font-bold text-gold-100">₹12,900</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 22K Gold -->
+            <div class="royal-card rounded-3xl p-7 border-2 border-gold-400 shadow-2xl relative">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full">सर्वाधिक लोकप्रिय</span>
+                    <i class="fa-solid fa-gem text-2xl text-gold-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">२२ कॅरेट सोने (916)</h3>
+                <p class="text-xs text-gold-100/60 mb-5">सर्व दागिन्यांसाठी सर्वोत्तम</p>
+                <div class="space-y-3 border-t border-gold-400/20 pt-4">
+                    <div class="flex justify-between items-baseline">
+                        <span class="text-sm text-gold-100/75">प्रति १० ग्रॅम</span>
+                        <span id="rate-22k-10g" class="text-2xl font-extrabold text-gold-400">₹1,18,250</span>
+                    </div>
+                    <div class="flex justify-between items-baseline">
+                        <span class="text-sm text-gold-100/75">प्रति १ ग्रॅम</span>
+                        <span id="rate-22k-1g" class="text-lg font-bold text-gold-100">₹11,825</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Silver -->
+            <div class="royal-card rounded-3xl p-7 shadow-xl hover:border-gray-300 transition-all">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-gray-200 text-obsidian text-xs font-bold px-3 py-1 rounded-full">शुद्ध चांदी</span>
+                    <i class="fa-solid fa-ring text-2xl text-gray-300"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">चांदी (Silver)</h3>
+                <p class="text-xs text-gold-100/60 mb-5">पैंजण, मूर्ती व पूजा साहित्य</p>
+                <div class="space-y-3 border-t border-gold-400/20 pt-4">
+                    <div class="flex justify-between items-baseline">
+                        <span class="text-sm text-gold-100/75">प्रति १ किलो</span>
+                        <span id="rate-silver-1kg" class="text-2xl font-extrabold text-gray-200">₹1,55,900</span>
+                    </div>
+                    <div class="flex justify-between items-baseline">
+                        <span class="text-sm text-gold-100/75">प्रति १ ग्रॅम</span>
+                        <span id="rate-silver-1g" class="text-lg font-bold text-gray-300">₹156</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Price Calculator -->
+    <section id="calculator" class="py-16 bg-maroon-950/70 border-y border-gold-400/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-4xl font-extrabold gold-text">दागिना किंमत कॅल्क्युलेटर</h2>
+                <p class="text-gold-100/75 mt-2 text-sm sm:text-base">वजन व कॅरेट निवडून घडणावळ आणि ३% GST सह एकूण अंदाजे किंमत मोजा.</p>
+            </div>
+
+            <div class="royal-card rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+                <!-- Controls -->
+                <div class="lg:col-span-6 p-6 sm:p-8 space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gold-300 mb-3">१. कॅरेट / धातू निवडा</label>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                            <button type="button" data-type="22k" class="calc-type-btn py-3 px-2 rounded-xl border-2 border-gold-400 bg-gold-400 text-maroon-950 font-bold text-xs sm:text-sm transition-all">
+                                २२K सोने<br><span id="btn-rate-22k" class="font-normal text-[11px]">₹11,825/g</span>
+                            </button>
+                            <button type="button" data-type="24k" class="calc-type-btn py-3 px-2 rounded-xl border-2 border-gold-400/30 bg-obsidian/60 text-gold-100 font-bold text-xs sm:text-sm transition-all">
+                                २४K सोने<br><span id="btn-rate-24k" class="font-normal text-[11px]">₹12,900/g</span>
+                            </button>
+                            <button type="button" data-type="silver" class="calc-type-btn py-3 px-2 rounded-xl border-2 border-gold-400/30 bg-obsidian/60 text-gold-100 font-bold text-xs sm:text-sm transition-all">
+                                चांदी<br><span id="btn-rate-silver" class="font-normal text-[11px]">₹156/g</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="calc-weight" class="block text-sm font-bold text-gold-300 mb-2">२. वजन टाका (ग्रॅम मध्ये)</label>
+                        <div class="relative">
+                            <input type="number" id="calc-weight" min="0.5" step="0.5" value="10" class="w-full rounded-xl bg-obsidian border-2 border-gold-400/50 px-4 py-3.5 text-lg font-bold text-white focus:outline-none focus:border-gold-400">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gold-300/80 font-semibold">ग्रॅम</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/60 border border-gold-400/25 rounded-xl p-4 flex justify-between items-center text-sm">
+                        <span class="text-gold-100/85"><i class="fa-solid fa-tag text-gold-400 mr-1.5"></i> घडणावळ (Making):</span>
+                        <span id="calc-making-label" class="font-bold text-gold-300">₹500 / ग्रॅम</span>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="lg:col-span-6 bg-obsidian/90 p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-gold-400/25">
+                    <div>
+                        <h3 class="text-lg font-bold text-gold-300 mb-5 flex items-center gap-2">
+                            <i class="fa-solid fa-calculator"></i> अंदाजे बिल तपशील
+                        </h3>
+                        <div class="space-y-3.5 text-sm sm:text-base border-b border-gold-400/20 pb-5">
+                            <div class="flex justify-between">
+                                <span class="text-gold-100/75">धातूची किंमत:</span>
+                                <span id="res-metal" class="font-semibold text-white">₹0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gold-100/75">घडणावळ (Making):</span>
+                                <span id="res-making" class="font-semibold text-white">₹0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gold-100/75">GST (<span class="cfg-gst-pct">3</span>%):</span>
+                                <span id="res-gst" class="font-semibold text-white">₹0</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-baseline pt-5 mb-6">
+                            <span class="text-base font-bold text-gold-200">एकूण अंदाजे किंमत:</span>
+        
