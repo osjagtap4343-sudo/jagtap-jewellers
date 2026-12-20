@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="mr" class="scroll-smooth">
 <head>
@@ -81,11 +80,9 @@
 </head>
 <body class="antialiased selection:bg-gold-400 selection:text-maroon-950">
 
-    <!-- Top Live Rates Ticker (Auto-updated from SHOP_CONFIG) -->
+    <!-- Top Live Rates Ticker -->
     <div class="bg-maroon-950 text-gold-100 text-xs sm:text-sm py-2 overflow-hidden border-b border-gold-400/30">
-        <div id="live-ticker" class="animate-marquee font-medium tracking-wide">
-            <!-- JS ने आपोआप भरले जाईल -->
-        </div>
+        <div id="live-ticker" class="animate-marquee font-medium tracking-wide"></div>
     </div>
 
     <!-- Header / Navigation -->
@@ -99,24 +96,24 @@
                     </div>
                     <div>
                         <h1 class="cfg-shop-name text-xl sm:text-2xl font-extrabold gold-text leading-tight">जगताप ज्वेलर्स</h1>
-                        <p class="text-[11px] text-gold-200/80 font-medium">सडोली खालसा, कोल्हापूर</p>
+                        <p class="text-[11px] text-gold-200/80 font-medium cfg-address">सडोली खालसा, कोल्हापूर</p>
                     </div>
                 </a>
 
                 <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-7 font-semibold text-gold-100/90 text-sm">
+                <nav class="hidden md:flex items-center gap-6 font-semibold text-gold-100/90 text-sm">
                     <a href="#rates" class="hover:text-gold-400 transition-colors">आजचे दर</a>
                     <a href="#catalog" class="hover:text-gold-400 transition-colors">दागिने</a>
                     <a href="#calculator" class="hover:text-gold-400 transition-colors">कॅल्क्युलेटर</a>
                     <a href="#about" class="hover:text-gold-400 transition-colors">आमच्याबद्दल</a>
                     <a href="#contact" class="hover:text-gold-400 transition-colors">संपर्क</a>
-                    <a href="#" class="wa-general-link bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-full flex items-center gap-2 transition-all">
-                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
-                    </a>
+                    <button type="button" onclick="openEnquiryModal('सामान्य चौकशी')" class="gold-btn text-maroon-950 px-4 py-2 rounded-full flex items-center gap-2 font-bold">
+                        <i class="fa-solid fa-comments"></i> चौकशी
+                    </button>
                 </nav>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" aria-label="मेनू उघडा" class="md:hidden p-2.5 rounded-xl bg-maroon-900 border border-gold-400/30 text-gold-300">
+                <button id="mobile-menu-btn" type="button" aria-label="मेनू उघडा" class="md:hidden p-2.5 rounded-xl bg-maroon-900 border border-gold-400/30 text-gold-300">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
@@ -129,9 +126,9 @@
             <a href="#calculator" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">कॅल्क्युलेटर</a>
             <a href="#about" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">आमच्याबद्दल</a>
             <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-maroon-900 font-semibold text-gold-100">संपर्क</a>
-            <a href="#" class="wa-general-link block text-center bg-emerald-700 text-white py-3 rounded-xl font-bold mt-2">
-                <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp वर संपर्क साधा
-            </a>
+            <button type="button" onclick="openEnquiryModal('मोबाईल चौकशी')" class="w-full text-center bg-emerald-700 hover:bg-emerald-600 text-white py-3 rounded-xl font-bold mt-2">
+                <i class="fa-brands fa-whatsapp mr-2"></i> चौकशी फॉर्म उघडा
+            </button>
         </div>
     </header>
 
@@ -155,8 +152,11 @@
                         <a href="#catalog" class="w-full sm:w-auto gold-btn text-maroon-950 font-bold px-8 py-3.5 rounded-full text-center flex items-center justify-center gap-2">
                             <i class="fa-solid fa-crown"></i> दागिने पहा
                         </a>
-                        <a href="#" class="wa-general-link w-full sm:w-auto bg-emerald-700/90 hover:bg-emerald-600 border border-emerald-400/40 text-white font-semibold px-8 py-3.5 rounded-full text-center flex items-center justify-center gap-2 transition-all">
-                            <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp चौकशी
+                        <button type="button" onclick="openEnquiryModal('लग्नसराई / दागिने चौकशी')" class="w-full sm:w-auto bg-emerald-700/90 hover:bg-emerald-600 border border-emerald-400/40 text-white font-semibold px-8 py-3.5 rounded-full text-center flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> चौकशी करा
+                        </button>
+                        <a href="#" class="call-link w-full sm:w-auto bg-maroon-900 hover:bg-maroon-800 border border-gold-400/50 text-gold-200 font-semibold px-6 py-3.5 rounded-full text-center flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-phone"></i> <span class="cfg-phone-display">+91 95272 04141</span>
                         </a>
                     </div>
                 </div>
@@ -184,14 +184,14 @@
         </div>
     </section>
 
-    <!-- Today's Rates Section (Auto-filled from SHOP_CONFIG) -->
+    <!-- Today's Rates Section -->
     <section id="rates" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="inline-flex items-center gap-2 bg-maroon-900 border border-gold-400/40 text-gold-300 px-4 py-1 rounded-full text-xs font-bold mb-3">
                 <i class="fa-solid fa-bolt"></i> थेट दुकानाचे दर
             </span>
             <h2 class="text-2xl sm:text-4xl font-extrabold gold-text">आजचे सोन्या-चांदीचे दर</h2>
-            <p class="text-gold-100/70 mt-2 text-sm">खालील दर `SHOP_CONFIG` मधून आपोआप अपडेट होतात.</p>
+            <p class="text-gold-100/70 mt-2 text-sm">खालील दर <code class="text-gold-300">SHOP_CONFIG</code> मधून आपोआप अपडेट होतात.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -253,6 +253,60 @@
                         <span id="rate-silver-1g" class="text-lg font-bold text-gray-300">₹156</span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Catalog Section -->
+    <section id="catalog" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-4xl font-extrabold gold-text">प्रमुख दागिने संग्रह</h2>
+            <p class="text-gold-100/70 mt-2 text-sm">कोणत्याही दागिन्यासाठी थेट चौकशी बटणावर क्लिक करा.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="royal-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs text-gold-400 font-bold">22K BIS 916</span>
+                    <h3 class="text-lg font-bold text-white mt-1">कोल्हापुरी साज</h3>
+                    <p class="text-xs text-gold-100/70 mt-2">पारंपारिक नक्षीकाम व लग्नसराईसाठी खास पसंती.</p>
+                </div>
+                <button type="button" onclick="openEnquiryModal('कोल्हापुरी साज')" class="mt-5 w-full gold-btn text-maroon-950 font-bold py-2.5 rounded-xl text-sm">
+                    चौकशी करा
+                </button>
+            </div>
+
+            <div class="royal-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs text-gold-400 font-bold">22K BIS 916</span>
+                    <h3 class="text-lg font-bold text-white mt-1">ठुशी व मंगळसूत्र</h3>
+                    <p class="text-xs text-gold-100/70 mt-2">दैनिक व सण-समारंभासाठी विविध वजनाचे डिझाइन्स.</p>
+                </div>
+                <button type="button" onclick="openEnquiryModal('ठुशी व मंगळसूत्र')" class="mt-5 w-full gold-btn text-maroon-950 font-bold py-2.5 rounded-xl text-sm">
+                    चौकशी करा
+                </button>
+            </div>
+
+            <div class="royal-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs text-gold-400 font-bold">22K BIS 916</span>
+                    <h3 class="text-lg font-bold text-white mt-1">सोन्याच्या बांगड्या / पाटल्या</h3>
+                    <p class="text-xs text-gold-100/70 mt-2">भरीव व फॅन्सी पॅटर्नमध्ये उपलब्ध.</p>
+                </div>
+                <button type="button" onclick="openEnquiryModal('सोन्याच्या बांगड्या / पाटल्या')" class="mt-5 w-full gold-btn text-maroon-950 font-bold py-2.5 rounded-xl text-sm">
+                    चौकशी करा
+                </button>
+            </div>
+
+            <div class="royal-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs text-gray-300 font-bold">शुद्ध चांदी</span>
+                    <h3 class="text-lg font-bold text-white mt-1">चांदीचे पैंजण व जोडवी</h3>
+                    <p class="text-xs text-gold-100/70 mt-2">कोल्हापुरी घुंगरू पैंजण, मूर्ती व पूजा साहित्य.</p>
+                </div>
+                <button type="button" onclick="openEnquiryModal('चांदीचे पैंजण व जोडवी')" class="mt-5 w-full gold-btn text-maroon-950 font-bold py-2.5 rounded-xl text-sm">
+                    चौकशी करा
+                </button>
             </div>
         </div>
     </section>
@@ -319,4 +373,242 @@
                         </div>
                         <div class="flex justify-between items-baseline pt-5 mb-6">
                             <span class="text-base font-bold text-gold-200">एकूण अंदाजे किंमत:</span>
-        
+                            <span id="res-total" class="text-2xl sm:text-3xl font-extrabold text-gold-400">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="openCalculatorEnquiry()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> या अंदाजासह चौकशी पाठवा
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Contact Section -->
+    <section id="about" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="contact" class="royal-card rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold gold-text mb-3">संपर्क व पत्ता</h2>
+                <p class="text-gold-100/80 text-sm leading-relaxed mb-6">
+                    प्रोप्रायटर: <strong class="text-white cfg-owner-name">ओमकार सुरेश जगताप</strong><br>
+                    पत्ता: <span class="cfg-address">सडोली खालसा, ता. करवीर, जि. कोल्हापूर</span>
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#" class="call-link gold-btn text-maroon-950 font-bold px-5 py-3 rounded-xl text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> <span class="cfg-phone-display">+91 95272 04141</span>
+                    </a>
+                    <button type="button" onclick="openEnquiryModal('संपर्क विभागातून चौकशी')" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-xl text-sm flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp चौकशी
+                    </button>
+                </div>
+            </div>
+            <div class="bg-obsidian/70 border border-gold-400/25 rounded-2xl p-6 text-sm space-y-2 text-gold-100/85">
+                <p><i class="fa-solid fa-clock text-gold-400 mr-2"></i> दुकानाची वेळ: सकाळी १०:०० ते रात्री ८:३०</p>
+                <p><i class="fa-solid fa-certificate text-gold-400 mr-2"></i> १००% BIS 916 HUID हॉलमार्क दागिने</p>
+                <p><i class="fa-solid fa-scale-balanced text-gold-400 mr-2"></i> पारदर्शक घडणावळ: ₹500 / ग्रॅम</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Modal (Popup) -->
+    <div id="enquiry-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="royal-card w-full max-w-md rounded-3xl p-6 sm:p-7 relative shadow-2xl">
+            <button type="button" onclick="closeEnquiryModal()" aria-label="बंद करा" class="absolute top-4 right-4 text-gold-200 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-xl font-extrabold gold-text mb-1">दागिने चौकशी फॉर्म</h3>
+            <p class="text-xs text-gold-100/75 mb-5">संपर्क नंबर: <strong class="text-gold-300 cfg-phone-display">+91 95272 04141</strong></p>
+
+            <form id="enquiry-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gold-300 mb-1">तुमचे नाव</label>
+                    <input type="text" id="eq-name" required placeholder="उदा. राहुल पाटील" class="w-full rounded-xl bg-obsidian border border-gold-400/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gold-300 mb-1">तुमचा मोबाईल नंबर</label>
+                    <input type="tel" id="eq-phone" required pattern="[0-9+\-\s]{10,15}" placeholder="उदा. 9876543210" class="w-full rounded-xl bg-obsidian border border-gold-400/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gold-300 mb-1">दागिना / विषय</label>
+                    <input type="text" id="eq-item" value="सामान्य चौकशी" class="w-full rounded-xl bg-obsidian border border-gold-400/40 px-4 py-2.5 text-sm text-gold-200 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gold-300 mb-1">संदेश / वजन तपशील</label>
+                    <textarea id="eq-msg" rows="3" placeholder="उदा. १० ग्रॅम 916 मंगळसुत्राचे डिझाइन आणि दर पाठवा." class="w-full rounded-xl bg-obsidian border border-gold-400/40 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button type="submit" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp पाठवा
+                    </button>
+                    <a href="#" class="call-link gold-btn text-maroon-950 font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> थेट कॉल करा
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Quick Enquiry & Call Bar (Mobile Friendly) -->
+    <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5">
+        <a href="#" class="call-link w-12 h-12 rounded-full gold-btn text-maroon-950 shadow-xl flex items-center justify-center text-lg" title="कॉल करा">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <button type="button" onclick="openEnquiryModal('त्वरित चौकशी')" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-full shadow-xl flex items-center gap-2 text-sm">
+            <i class="fa-brands fa-whatsapp text-lg"></i> चौकशी
+        </button>
+    </div>
+
+    <script>
+        // ================= SHOP_CONFIG =================
+        const SHOP_CONFIG = {
+            shopName: "जगताप ज्वेलर्स",
+            ownerName: "ओमकार सुरेश जगताप",
+            address: "सडोली खालसा, ता. करवीर, जि. कोल्हापूर",
+            phoneDisplay: "+91 95272 04141",
+            phoneDial: "919527204141",
+            whatsapp: "919527204141",
+            makingPerGramGold: 500,
+            makingPerGramSilver: 25,
+            gstPercent: 3,
+            rates: {
+                gold24kPer10g: 129000,
+                gold22kPer10g: 118250,
+                silverPer1kg: 155900
+            }
+        };
+
+        const fmtINR = (num) => "₹" + Math.round(num).toLocaleString("en-IN");
+
+        function applyConfig() {
+            document.querySelectorAll(".cfg-shop-name").forEach(el => el.textContent = SHOP_CONFIG.shopName);
+            document.querySelectorAll(".cfg-owner-name").forEach(el => el.textContent = SHOP_CONFIG.ownerName);
+            document.querySelectorAll(".cfg-address").forEach(el => el.textContent = SHOP_CONFIG.address);
+            document.querySelectorAll(".cfg-phone-display").forEach(el => el.textContent = SHOP_CONFIG.phoneDisplay);
+            document.querySelectorAll(".cfg-making-text").forEach(el => el.textContent = `फक्त ${fmtINR(SHOP_CONFIG.makingPerGramGold)} प्रति ग्रॅम`);
+            document.querySelectorAll(".cfg-gst-pct").forEach(el => el.textContent = SHOP_CONFIG.gstPercent);
+
+            document.querySelectorAll(".call-link").forEach(a => {
+                a.href = `tel:+${SHOP_CONFIG.phoneDial}`;
+            });
+
+            const r24g = SHOP_CONFIG.rates.gold24kPer10g / 10;
+            const r22g = SHOP_CONFIG.rates.gold22kPer10g / 10;
+            const rSilKg = SHOP_CONFIG.rates.silverPer1kg;
+            const rSilG = rSilKg / 1000;
+
+            document.getElementById("rate-24k-10g").textContent = fmtINR(SHOP_CONFIG.rates.gold24kPer10g);
+            document.getElementById("rate-24k-1g").textContent = fmtINR(r24g);
+            document.getElementById("rate-22k-10g").textContent = fmtINR(SHOP_CONFIG.rates.gold22kPer10g);
+            document.getElementById("rate-22k-1g").textContent = fmtINR(r22g);
+            document.getElementById("rate-silver-1kg").textContent = fmtINR(rSilKg);
+            document.getElementById("rate-silver-1g").textContent = fmtINR(rSilG);
+
+            document.getElementById("btn-rate-22k").textContent = `${fmtINR(r22g)}/g`;
+            document.getElementById("btn-rate-24k").textContent = `${fmtINR(r24g)}/g`;
+            document.getElementById("btn-rate-silver").textContent = `${fmtINR(rSilG)}/g`;
+
+            const tickerText = `✨ ${SHOP_CONFIG.shopName} (${SHOP_CONFIG.address}) | २४K सोने: ${fmtINR(SHOP_CONFIG.rates.gold24kPer10g)}/10g | २२K (916): ${fmtINR(SHOP_CONFIG.rates.gold22kPer10g)}/10g | चांदी: ${fmtINR(rSilKg)}/kg | घडणावळ: ${fmtINR(SHOP_CONFIG.makingPerGramGold)}/g | संपर्क: ${SHOP_CONFIG.phoneDisplay} ✨`;
+            document.getElementById("live-ticker").textContent = tickerText;
+        }
+
+        // ================= ENQUIRY MODAL =================
+        const modal = document.getElementById("enquiry-modal");
+        function openEnquiryModal(itemName = "सामान्य चौकशी", customMessage = "") {
+            document.getElementById("eq-item").value = itemName;
+            if (customMessage) document.getElementById("eq-msg").value = customMessage;
+            modal.classList.remove("hidden");
+        }
+        function closeEnquiryModal() {
+            modal.classList.add("hidden");
+        }
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeEnquiryModal();
+        });
+
+        document.getElementById("enquiry-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("eq-name").value.trim();
+            const phone = document.getElementById("eq-phone").value.trim();
+            const item = document.getElementById("eq-item").value.trim();
+            const msg = document.getElementById("eq-msg").value.trim();
+
+            const text = [
+                `नमस्कार ${SHOP_CONFIG.shopName},`,
+                `नाव: ${name}`,
+                `मोबाईल: ${phone}`,
+                `विषय: ${item}`,
+                msg ? `तपशील: ${msg}` : ""
+            ].filter(Boolean).join("\n");
+
+            const url = `https://wa.me/${SHOP_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+            closeEnquiryModal();
+        });
+
+        // ================= CALCULATOR =================
+        let selectedType = "22k";
+        let latestCalcSummary = "";
+
+        function updateCalculator() {
+            const weight = Math.max(0, parseFloat(document.getElementById("calc-weight").value) || 0);
+            let ratePerG = SHOP_CONFIG.rates.gold22kPer10g / 10;
+            let makingPerG = SHOP_CONFIG.makingPerGramGold;
+            let label = "२२K सोने (916)";
+
+            if (selectedType === "24k") {
+                ratePerG = SHOP_CONFIG.rates.gold24kPer10g / 10;
+                label = "२४K सोने";
+            } else if (selectedType === "silver") {
+                ratePerG = SHOP_CONFIG.rates.silverPer1kg / 1000;
+                makingPerG = SHOP_CONFIG.makingPerGramSilver;
+                label = "चांदी";
+            }
+
+            const metal = weight * ratePerG;
+            const making = weight * makingPerG;
+            const gst = (metal + making) * (SHOP_CONFIG.gstPercent / 100);
+            const total = metal + making + gst;
+
+            document.getElementById("calc-making-label").textContent = `${fmtINR(makingPerG)} / ग्रॅम`;
+            document.getElementById("res-metal").textContent = fmtINR(metal);
+            document.getElementById("res-making").textContent = fmtINR(making);
+            document.getElementById("res-gst").textContent = fmtINR(gst);
+            document.getElementById("res-total").textContent = fmtINR(total);
+
+            latestCalcSummary = `${label}, वजन: ${weight} ग्रॅम, अंदाजे एकूण: ${fmtINR(total)}`;
+        }
+
+        function openCalculatorEnquiry() {
+            updateCalculator();
+            openEnquiryModal("कॅल्क्युलेटर अंदाज चौकशी", latestCalcSummary);
+        }
+
+        document.querySelectorAll(".calc-type-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedType = btn.dataset.type;
+                document.querySelectorAll(".calc-type-btn").forEach(b => {
+                    b.className = "calc-type-btn py-3 px-2 rounded-xl border-2 border-gold-400/30 bg-obsidian/60 text-gold-100 font-bold text-xs sm:text-sm transition-all";
+                });
+                btn.className = "calc-type-btn py-3 px-2 rounded-xl border-2 border-gold-400 bg-gold-400 text-maroon-950 font-bold text-xs sm:text-sm transition-all";
+                updateCalculator();
+            });
+        });
+        document.getElementById("calc-weight").addEventListener("input", updateCalculator);
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        // Init
+        applyConfig();
+        updateCalculator();
+    </script>
+</body>
+</html>
